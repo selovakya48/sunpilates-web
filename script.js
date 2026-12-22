@@ -33,33 +33,7 @@
     });
   }
 
-  /* Breathing line: scroll-linked + gentle idle rhythm */
-  const heroArt = document.querySelector('.hero-art svg');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  if (heroArt && !reduceMotion.matches) {
-    let ticking = false;
-
-    function updateBreath(now) {
-      const hero = document.getElementById('top');
-      const scrollRange = Math.max(1, (hero ? hero.offsetHeight : 600) + window.innerHeight * 0.25);
-      const progress = Math.min(1, Math.max(0.08, window.scrollY / scrollRange));
-      const rhythm = 0.93 + 0.07 * Math.sin(now / 2100);
-      heroArt.style.setProperty('--breath', (progress * rhythm).toFixed(3));
-      ticking = false;
-    }
-
-    function requestUpdate() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateBreath);
-      }
-    }
-
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    setInterval(requestUpdate, 120);
-    requestUpdate();
-  }
 
   /* Lesson CTA prefill */
   const lessonSelect = document.getElementById('req-lesson');
